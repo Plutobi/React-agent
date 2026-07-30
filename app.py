@@ -6,7 +6,6 @@ import re
 import json
 from datetime import datetime
 
-# ── Page config ───────────────────────────────────────────────
 st.set_page_config(
     page_title="ReAct Agent",
     page_icon="🧠",
@@ -24,6 +23,7 @@ st.markdown("""
         padding: 0.8rem 1rem;
         margin: 0.5rem 0;
         font-size: 0.9rem;
+        color: #1F2937;
     }
     .action-box {
         background: #EFF6FF;
@@ -33,6 +33,7 @@ st.markdown("""
         margin: 0.5rem 0;
         font-size: 0.9rem;
         font-family: monospace;
+        color: #1F2937;
     }
     .observation-box {
         background: #F0FDF4;
@@ -41,6 +42,7 @@ st.markdown("""
         padding: 0.8rem 1rem;
         margin: 0.5rem 0;
         font-size: 0.9rem;
+        color: #1F2937;
     }
     .final-box {
         background: #FFF7ED;
@@ -49,6 +51,7 @@ st.markdown("""
         padding: 1rem 1.2rem;
         margin: 1rem 0;
         font-size: 1rem;
+        color: #1F2937;
     }
     .step-label {
         font-size: 0.75rem;
@@ -81,19 +84,16 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ── Header ────────────────────────────────────────────────────
 st.title("🧠 ReAct Agent")
 st.caption("A Reasoning + Acting agent built from scratch — no frameworks. Watch it think step by step.")
 st.divider()
 
-# ── API key ───────────────────────────────────────────────────
 api_key = ""
 if hasattr(st, "secrets"):
     api_key = st.secrets.get("ANTHROPIC_API_KEY", "")
 if not api_key:
     api_key = st.sidebar.text_input("🔑 Anthropic API Key", type="password")
 
-# ── Sidebar ───────────────────────────────────────────────────
 with st.sidebar:
     st.header("⚙️ Settings")
     model    = st.selectbox("Model", ["claude-haiku-4-5-20251001", "claude-sonnet-4-6"])
@@ -116,7 +116,6 @@ with st.sidebar:
         if st.button(s[:55]+"...", key=s):
             st.session_state["question"] = s
 
-# ── Tools ─────────────────────────────────────────────────────
 def tool_calculator(expression: str) -> str:
     """Safely evaluate a math expression."""
     try:
@@ -199,7 +198,6 @@ Rules:
 - When you have enough information, give your Final Answer
 - Never make up facts — use tools to verify"""
 
-# ── ReAct loop ────────────────────────────────────────────────
 def run_react_agent(question: str, model: str, max_steps: int):
     """Run the ReAct loop and yield (step_type, content) tuples."""
     client = anthropic.Anthropic(api_key=api_key)
@@ -257,7 +255,6 @@ Be concise in your Thoughts. Use tools whenever you need real data."""
 
     yield ("final", "Max steps reached. Please try rephrasing your question.")
 
-# ── Main UI ───────────────────────────────────────────────────
 default_q = st.session_state.get("question", "")
 question  = st.text_input(
     "Ask the agent anything:",
@@ -316,6 +313,4 @@ else:
     </div>
     """, unsafe_allow_html=True)
 
-# ── Footer ────────────────────────────────────────────────────
 st.divider()
-st.caption("Built with Claude AI · Day 6 of 15-Day AI Automation Sprint · ReAct pattern: Yao et al., 2022")
